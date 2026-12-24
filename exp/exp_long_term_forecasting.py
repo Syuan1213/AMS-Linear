@@ -12,13 +12,28 @@ import numpy as np
 from utils.dtw_metric import dtw, accelerated_dtw
 from utils.augmentation import run_augmentation, run_augmentation_single
 
+# --- exp/exp_long_term_forecasting.py ---
+from models import (
+    Autoformer, Transformer, TimesNet, Nonstationary_Transformer,
+    DLinear, FEDformer, Informer, LightTS, Reformer, ETSformer,
+    Pyraformer, PatchTST, MICN, Crossformer, FiLM, iTransformer,
+    Koopa, TiDE, FreTS, TimeMixer, TSMixer, SegRNN, MambaSimple,
+    TemporalFusionTransformer, SCINet, PAttn, TimeFilter,
+    DualScale_DLinear,NLinear,Linear
+)
+
+#--------------------------------------------------------------------
+
 warnings.filterwarnings('ignore')
 
 
 class Exp_Long_Term_Forecast(Exp_Basic):
     def __init__(self, args):
         super(Exp_Long_Term_Forecast, self).__init__(args)
-
+        # 基礎上補上 DualScale_DLinear
+        self.model_dict['DualScale_DLinear'] = DualScale_DLinear
+        self.model_dict['NLinear'] = NLinear
+        self.model_dict['Linear'] = Linear
     def _build_model(self):
         model = self.model_dict[self.args.model](self.args).float()
 

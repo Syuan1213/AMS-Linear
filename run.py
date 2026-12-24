@@ -21,6 +21,13 @@ if __name__ == '__main__':
     parser.add_argument('--model_id', type=str, required=True, default='test', help='model id')
     parser.add_argument('--model', type=str, required=True, default='Autoformer',
                         help='model name, options: [Autoformer, Transformer, TimesNet]')
+    # --- run.py ---
+    parser.add_argument('--fusion_mode', type=str, default='adaptive',
+                    help='fusion mode for DualScale_DLinear: short_only, long_only, fixed, adaptive')
+    parser.add_argument('--fixed_alpha', type=float, default=0.5,
+                    help='fixed weight alpha when fusion_mode is fixed')
+    parser.add_argument('--gate_hidden', type=int, default=16,
+                    help='hidden dimension of adaptive gating MLP')
 
     # data loader
     parser.add_argument('--data', type=str, required=True, default='ETTh1', help='dataset type')

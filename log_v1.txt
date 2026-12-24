@@ -1,0 +1,148 @@
+PS D:\115-1\Time-Series-Library> python -u run.py --task_name long_term_forecast --is_training 1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_336_96_adaptive --model DualScale_DLinear --data ETTh1 --features M --seq_len 336 --label_len 48 --pred_len 96 --e_layers 2 --d_layers 1 --factor 3 --enc_in 7 --dec_in 7 --c_out 7 --fusion_mode adaptive --des Exp --itr 1 --use_gpu --num_workers 0
+Using GPU
+Args in experiment:
+Basic Config
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_336_96_adaptiveModel:              DualScale_DLinear   
+
+Data Loader
+  Data:               ETTh1               Root Path:          ./dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+Forecasting Task
+  Seq Len:            336                 Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+Model Parameters
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+Run Parameters
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                Exp                 Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+GPU
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+De-stationary Projector Params
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: cuda:0
+🚀 Lazy Loading: DualScale_DLinear ...
+>>>>>>>start training : long_term_forecast_ETTh1_336_96_adaptive_DualScale_DLinear_ETTh1_ftM_sl336_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_Exp_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2785
+test 2785
+        iters: 100, epoch: 1 | loss: 0.5039199
+        speed: 0.0187s/iter; left time: 46.2374s
+        iters: 200, epoch: 1 | loss: 0.3721135
+        speed: 0.0057s/iter; left time: 13.5970s
+Epoch: 1 cost time: 1.5893886089324951
+Epoch: 1, Steps: 257 | Train Loss: 0.5039299 Vali Loss: 0.8077395 Test Loss: 0.4359747
+Validation loss decreased (inf --> 0.807740).  Saving model ...
+Updating learning rate to 0.0001
+        iters: 100, epoch: 2 | loss: 0.4780464
+        speed: 0.0111s/iter; left time: 24.6674s
+        iters: 200, epoch: 2 | loss: 0.3526468
+        speed: 0.0042s/iter; left time: 8.8660s
+Epoch: 2 cost time: 1.0877587795257568
+Epoch: 2, Steps: 257 | Train Loss: 0.3858244 Vali Loss: 0.7236293 Test Loss: 0.4045579
+Validation loss decreased (0.807740 --> 0.723629).  Saving model ...
+Updating learning rate to 5e-05
+        iters: 100, epoch: 3 | loss: 0.3680392
+        speed: 0.0112s/iter; left time: 21.9734s
+        iters: 200, epoch: 3 | loss: 0.3267010
+        speed: 0.0045s/iter; left time: 8.3854s
+Epoch: 3 cost time: 1.1532866954803467
+Epoch: 3, Steps: 257 | Train Loss: 0.3683801 Vali Loss: 0.7023173 Test Loss: 0.3975807
+Validation loss decreased (0.723629 --> 0.702317).  Saving model ...
+Updating learning rate to 2.5e-05
+        iters: 100, epoch: 4 | loss: 0.3842124
+        speed: 0.0119s/iter; left time: 20.3035s
+        iters: 200, epoch: 4 | loss: 0.4165415
+        speed: 0.0044s/iter; left time: 6.9835s
+Epoch: 4 cost time: 1.203376293182373
+Epoch: 4, Steps: 257 | Train Loss: 0.3625937 Vali Loss: 0.7094780 Test Loss: 0.3945189
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.25e-05
+        iters: 100, epoch: 5 | loss: 0.3460536
+        speed: 0.0110s/iter; left time: 15.8860s
+        iters: 200, epoch: 5 | loss: 0.3703786
+        speed: 0.0041s/iter; left time: 5.5008s
+Epoch: 5 cost time: 1.0687768459320068
+Epoch: 5, Steps: 257 | Train Loss: 0.3600282 Vali Loss: 0.6999811 Test Loss: 0.3930557
+Validation loss decreased (0.702317 --> 0.699981).  Saving model ...
+Updating learning rate to 6.25e-06
+        iters: 100, epoch: 6 | loss: 0.2919946
+        speed: 0.0109s/iter; left time: 12.9466s
+        iters: 200, epoch: 6 | loss: 0.3632637
+        speed: 0.0057s/iter; left time: 6.1494s
+Epoch: 6 cost time: 1.3658525943756104
+Epoch: 6, Steps: 257 | Train Loss: 0.3587715 Vali Loss: 0.6940878 Test Loss: 0.3926731
+Validation loss decreased (0.699981 --> 0.694088).  Saving model ...
+Updating learning rate to 3.125e-06
+        iters: 100, epoch: 7 | loss: 0.3632895
+        speed: 0.0139s/iter; left time: 12.8702s
+        iters: 200, epoch: 7 | loss: 0.3889403
+        speed: 0.0044s/iter; left time: 3.6724s
+Epoch: 7 cost time: 1.17039155960083
+Epoch: 7, Steps: 257 | Train Loss: 0.3582742 Vali Loss: 0.6963460 Test Loss: 0.3923820
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.5625e-06
+        iters: 100, epoch: 8 | loss: 0.4117115
+        speed: 0.0106s/iter; left time: 7.1325s
+        iters: 200, epoch: 8 | loss: 0.3182797
+        speed: 0.0041s/iter; left time: 2.3613s
+Epoch: 8 cost time: 1.0718297958374023
+Epoch: 8, Steps: 257 | Train Loss: 0.3580158 Vali Loss: 0.6921033 Test Loss: 0.3921658
+Validation loss decreased (0.694088 --> 0.692103).  Saving model ...
+Updating learning rate to 7.8125e-07
+        iters: 100, epoch: 9 | loss: 0.3286877
+        speed: 0.0111s/iter; left time: 4.6137s
+        iters: 200, epoch: 9 | loss: 0.3330151
+        speed: 0.0043s/iter; left time: 1.3408s
+Epoch: 9 cost time: 1.118530511856079
+Epoch: 9, Steps: 257 | Train Loss: 0.3578169 Vali Loss: 0.6918979 Test Loss: 0.3920857
+Validation loss decreased (0.692103 --> 0.691898).  Saving model ...
+Updating learning rate to 3.90625e-07
+        iters: 100, epoch: 10 | loss: 0.4075318
+        speed: 0.0117s/iter; left time: 1.8466s
+        iters: 200, epoch: 10 | loss: 0.4008562
+        speed: 0.0058s/iter; left time: 0.3362s
+Epoch: 10 cost time: 1.3819737434387207
+Epoch: 10, Steps: 257 | Train Loss: 0.3576629 Vali Loss: 0.6922984 Test Loss: 0.3920445
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.953125e-07
+>>>>>>>testing : long_term_forecast_ETTh1_336_96_adaptive_DualScale_DLinear_ETTh1_ftM_sl336_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_Exp_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2785, 96, 7) (2785, 96, 7)
+test shape: (2785, 96, 7) (2785, 96, 7)
+mse:0.390729159116745, mae:0.41239848732948303, dtw:Not calculated
+PS D:\115-1\Time-Series-Library> 
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+跑通了！而且速度非常快（每個 epoch 約 1～1.6 秒），也成功啟用了 CUDA GPU。
+
+這次 DualScale_DLinear（adaptive 模式、seq_len=336、pred_len=96、ETTh1、M）完整跑完 10 個 epochs 與測試評估，最終測試集指標為：
+
+* MSE：0.390729159116745（約 0.3907）
+* MAE：0.41239848732948303（約 0.4124）
+
+訓練與測試結果觀察
+* 收斂表現：Train Loss 從 Epoch 1 的 0.5039 穩定下降到 Epoch 10 的 0.3577；Validation Loss 從 0.8077 降到 Epoch 9 最佳的 0.6919；Test Loss 在 Epoch 1～9 持續改善（從 0.4360 降到 0.3921）。
+* 與前置 TimesNet 參考實驗對照：你先前在 ETTh1（seq_len=96, pred_len=96, 3 epochs）跑出的 TimesNet 測試結果為 MSE=0.3900054、MAE=0.4130833。這次 DualScale_DLinear 跑了 10 epochs，MAE（0.4124）略優於該次 TimesNet 參考 run，MSE（0.3907）則非常接近，且模型架構輕量許多。
+* 小提醒：--num_workers 0 在 Windows 上非常穩健，能避開多程序 DataLoader 常見的 spawn 阻塞或權限問題，之後跑其他實驗建議保留 --num_workers 0 與 --use_gpu。
